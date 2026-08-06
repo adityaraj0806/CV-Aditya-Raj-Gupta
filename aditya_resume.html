@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditya Raj Gupta — Resume</title>
+<meta name="description" content="Aditya Raj Gupta — Software Engineer, Computer Science & Engineering, PSIT Kanpur (AKTU)">
+<style>
+  :root{
+    --bg:#0f1210;
+    --paper:#f6f4ee;
+    --ink:#1c1f1d;
+    --ink-soft:#4a4f4a;
+    --rule:#d8d4c6;
+    --accent:#3f6b52;
+    --accent-soft:#e7ede8;
+    --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    --serif: "Source Serif 4", "Georgia", serif;
+    --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .sheet{
+    max-width:840px;
+    margin:48px auto;
+    background:var(--paper);
+    padding:64px 68px 56px;
+    box-shadow:0 30px 80px rgba(0,0,0,.45);
+    position:relative;
+  }
+
+  .sheet::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; bottom:0;
+    width:6px;
+    background:linear-gradient(180deg,var(--accent),#2c4a3a);
+  }
+
+  header.head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:16px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:18px;
+    margin-bottom:28px;
+  }
+
+  h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:2.6rem;
+    letter-spacing:-0.01em;
+    margin:0;
+    line-height:1.05;
+  }
+
+  .role-line{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-top:8px;
+  }
+
+  .contact{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    text-align:right;
+    line-height:1.7;
+  }
+  .contact a{ color:var(--ink-soft); text-decoration:none; border-bottom:1px solid var(--rule); }
+  .contact a:hover{ color:var(--accent); border-color:var(--accent); }
+
+  section{ margin-bottom:30px; }
+  section:last-of-type{ margin-bottom:0; }
+
+  .sec-title{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:14px;
+  }
+  .sec-title::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--rule);
+  }
+
+  .objective{
+    font-family:var(--serif);
+    font-size:1.05rem;
+    line-height:1.65;
+    color:var(--ink);
+    max-width:68ch;
+  }
+
+  .edu-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:6px 20px;
+  }
+  .edu-school{ font-weight:700; font-size:1.02rem; }
+  .edu-meta{ font-family:var(--mono); font-size:0.78rem; color:var(--ink-soft); }
+  .edu-degree{ font-style:italic; color:var(--ink-soft); margin-top:2px; font-size:0.95rem; }
+
+  .skills-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px 32px;
+  }
+  .skill-row{
+    font-size:0.9rem;
+    line-height:1.55;
+    border-bottom:1px dotted var(--rule);
+    padding-bottom:8px;
+  }
+  .skill-label{
+    font-family:var(--mono);
+    font-size:0.68rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:block;
+    margin-bottom:3px;
+  }
+
+  .entry{ margin-bottom:20px; }
+  .entry:last-child{ margin-bottom:0; }
+
+  .entry-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:6px 20px;
+  }
+  .entry-title{ font-weight:700; font-size:1.02rem; }
+  .entry-title a{ color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent); }
+  .entry-title a:hover{ color:var(--accent); }
+  .entry-date{ font-family:var(--mono); font-size:0.76rem; color:var(--ink-soft); white-space:nowrap; }
+  .entry-org{ font-style:italic; color:var(--ink-soft); font-size:0.92rem; margin-top:2px; }
+
+  ul.bullets{
+    margin:10px 0 0;
+    padding-left:1.1em;
+  }
+  ul.bullets li{
+    font-size:0.93rem;
+    line-height:1.58;
+    margin-bottom:6px;
+    color:var(--ink);
+  }
+  ul.bullets li::marker{ color:var(--accent); }
+
+  ul.plain{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  ul.plain li{
+    font-size:0.93rem;
+    line-height:1.6;
+    padding:8px 0;
+    border-bottom:1px dotted var(--rule);
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  ul.plain li:last-child{ border-bottom:none; }
+  .cert-name{ color:var(--ink); }
+  .cert-date{ font-family:var(--mono); font-size:0.76rem; color:var(--ink-soft); white-space:nowrap; }
+
+  .achieve-item{ margin-bottom:12px; }
+  .achieve-item:last-child{ margin-bottom:0; }
+  .achieve-title{ font-weight:700; font-size:0.93rem; }
+  .achieve-desc{ font-size:0.9rem; color:var(--ink-soft); line-height:1.55; }
+
+  footer.print-note{
+    text-align:center;
+    font-family:var(--mono);
+    font-size:0.7rem;
+    color:#8a8f89;
+    margin:22px auto 40px;
+    max-width:840px;
+  }
+
+  @media (max-width:700px){
+    .sheet{ padding:40px 26px 36px; margin:0; box-shadow:none; }
+    header.head{ flex-direction:column; align-items:flex-start; }
+    .contact{ text-align:left; }
+    h1{ font-size:2.1rem; }
+    .skills-grid{ grid-template-columns:1fr; }
+  }
+
+  @media print{
+    body{ background:#fff; }
+    .sheet{ box-shadow:none; margin:0; max-width:none; padding:24px 8px; }
+    .sheet::before{ display:none; }
+    footer.print-note{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<main class="sheet">
+
+  <header class="head">
+    <div>
+      <h1>Aditya Raj Gupta</h1>
+      <div class="role-line">Software Engineer · Computer Science &amp; Engineering</div>
+    </div>
+    <div class="contact">
+      Kanpur, India<br>
+      8318165436<br>
+      <a href="mailto:adityarajgupta0806@gmail.com">adityarajgupta0806@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/aditya-raj-gupta-a25643331/" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://github.com/adityaraj0806" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-title">Career Objective</div>
+    <p class="objective">Aspiring Software Engineer with practical experience building deep learning pipelines and image-processing tools, seeking an internship to apply core CS fundamentals, machine learning, and software engineering skills to contribute to scalable, production-grade solutions.</p>
+  </section>
+
+  <section>
+    <div class="sec-title">Education</div>
+    <div class="edu-row">
+      <div>
+        <div class="edu-school">PSIT Kanpur, AKTU</div>
+        <div class="edu-degree">Bachelor of Technology in Computer Science and Engineering</div>
+      </div>
+      <div class="edu-meta">Expected Graduation: July 2028<br>CGPA: 6.59 / 10</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title">Technical Skills</div>
+    <div class="skills-grid">
+      <div class="skill-row"><span class="skill-label">Programming Languages</span>Python, C++, Java, JavaScript</div>
+      <div class="skill-row"><span class="skill-label">Web Technologies</span>HTML, CSS, JavaScript, React.js</div>
+      <div class="skill-row"><span class="skill-label">Databases</span>SQL, MySQL, Relational Database Concepts</div>
+      <div class="skill-row"><span class="skill-label">Machine Learning &amp; AI</span>Machine Learning, Deep Learning, Artificial Intelligence, CNNs, Transfer Learning, Model Interpretability</div>
+      <div class="skill-row"><span class="skill-label">Core Concepts</span>Data Structures, Algorithms, Object-Oriented Design, Complexity Analysis</div>
+      <div class="skill-row"><span class="skill-label">Tools &amp; Frameworks</span>Git, GitHub, TensorFlow/Keras, PyTorch, Pillow (PIL)</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title">Internship Experience</div>
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Graphic Design Intern</div>
+        <div class="entry-date">Sept 2025 – Nov 2025</div>
+      </div>
+      <div class="entry-org">Raman Research &amp; Innovation Private Limited, Kanpur, India</div>
+      <ul class="bullets">
+        <li>Developed visual assets, illustrations, and layouts for digital and print media, supporting marketing and product teams across campaigns</li>
+        <li>Designed 20+ social media posts and created assets used in the Atal Satellite Competition campaign, maintaining visual consistency across platforms</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title">Academic Projects</div>
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title"><a href="https://fractoes.vercel.app/" target="_blank" rel="noopener">FRACTOES</a> — X-Ray Fracture Detection Using Deep Learning</div>
+        <div class="entry-date">July 2026</div>
+      </div>
+      <ul class="bullets">
+        <li>Engineered a CNN-based image classification pipeline using transfer learning (ResNet18) to automatically detect bone fractures from X-ray images</li>
+        <li>Trained and validated the model on a public medical imaging dataset (FracAtlas / Kaggle Bone Fracture Detection dataset), applying data augmentation and preprocessing techniques to improve generalization</li>
+        <li>Implemented Grad-CAM visualization to improve model interpretability, enabling visual explanation of predictions for clinical relevance</li>
+        <li>Deployed the model via a web application (Vercel) to demonstrate an end-to-end, user-facing diagnostic tool</li>
+        <li>Achieved 98% classification accuracy on the test set, demonstrating strong generalization on unseen medical imaging data</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title">Certifications</div>
+    <ul class="plain">
+      <li><span class="cert-name">Fundamentals of ML and AI — AWS Training &amp; Certification</span><span class="cert-date">July 2026</span></li>
+      <li><span class="cert-name">Claude AI Fluency — Anthropic</span><span class="cert-date">March 2026</span></li>
+      <li><span class="cert-name">Innovation Ambassador (IA) Training 'Reskilling' — MoE's Innovation Cell</span><span class="cert-date">Nov 2025</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-title">Achievements &amp; Extracurricular Activities</div>
+    <div class="achieve-item">
+      <div class="achieve-title">Graphic Designer, E-Cell PSIT Kanpur</div>
+      <div class="achieve-desc">Designed promotional graphics and branding assets for entrepreneurship events and campus campaigns</div>
+    </div>
+    <div class="achieve-item">
+      <div class="achieve-title">Graphic Designer, Vyomnauts Club PSIT Kanpur</div>
+      <div class="achieve-desc">Created visual content and design assets for club events, technical fests, and social media promotion</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="print-note">Press Ctrl/Cmd + P to save as PDF</footer>
+
+</body>
+</html>
